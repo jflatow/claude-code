@@ -9,12 +9,13 @@ DOT_CLAUDE = $(MAKEFILE_D)/dot-claude
 .PHONY: connect attach run image
 
 connect: COMMAND = /bin/bash
-connect: FLAGS =
+connect: FLAGS = --memory 4gb
 connect: ARGS =
 connect:
 	container run --rm -it --name $(NAME) $(FLAGS) \
-	 -e CLAUDE_API_KEY="$(SECRET)" \
-	 -v $(DOT_CLAUDE):/home/node/.claude \
+	 -e CLAUDE_CODE_NO_FLICKER=0 \
+	 -e CLAUDE_CONFIG_DIR=/root/.claude \
+	 -v $(DOT_CLAUDE):/root/.claude \
 	 -v $(PWD):/workspace/$(PWD) \
 	 -w /workspace/$(PWD) \
 	 $(IMAGE) $(COMMAND) $(ARGS)
